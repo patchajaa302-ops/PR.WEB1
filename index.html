@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust ✈️ | Travel Stories & Adventures</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 1. CSS VARIABLES (Theming) --- */
+        :root {
+            --primary: #1a5f7a;      /* Deep ocean blue */
+            --secondary: #159895;     /* Teal */
+            --accent: #f4a261;        /* Warm orange/coral */
+            --bg: #f8f9fa;            /* Light gray */
+            --card-bg: #ffffff;
+            --text: #2d3436;
+            --nav-text: #ffffff;
+            --shadow: rgba(0,0,0,0.08);
+        }
+
+        /* DARK MODE OVERRIDES */
+        body.dark-mode {
+            --primary: #0d2436;
+            --secondary: #1a5f7a;
+            --accent: #f4a261;
+            --bg: #0f1419;
+            --card-bg: #1a2332;
+            --text: #e0e0e0;
+            --nav-text: #e0e0e0;
+            --shadow: rgba(0,0,0,0.5);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; transition: background-color 0.3s, color 0.3s, transform 0.2s; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-top: 70px; /* Space for fixed navbar */
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        /* --- 2. NAVBAR --- */
+        nav {
+            background-color: var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5%;
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            height: 70px;
+        }
+
+        .logo-area { display: flex; align-items: center; gap: 10px; }
+        .logo-area span { color: var(--nav-text); font-size: 1.5rem; font-weight: bold; }
+        .logo-icon { font-size: 2rem; }
+
+        .nav-links { display: flex; gap: 25px; align-items: center; }
+        .nav-links a {
+            color: var(--nav-text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+        
+        /* Underline effect on hover */
+        .nav-links a::after {
+            content: ''; position: absolute; width: 0; height: 2px;
+            bottom: -5px; left: 0; background-color: var(--accent);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+
+        .theme-btn {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 5px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+        .theme-btn:hover { background: var(--accent); color: var(--primary); }
+
+        /* --- 3. HERO SECTION --- */
+        #hero {
+            height: 85vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1600') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        #hero h1 { font-size: 4rem; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        #hero p { font-size: 1.3rem; margin-bottom: 30px; font-weight: 300; }
+        
+        .btn-main {
+            padding: 12px 35px;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 30px;
+        }
+        .btn-main:hover { transform: scale(1.05); box-shadow: 0 0 15px var(--accent); }
+
+        /* --- 4. BLOG SECTION --- */
+        .section-container { max-width: 1200px; margin: 80px auto; padding: 0 20px; }
+        .section-title { text-align: center; font-size: 2.5rem; color: var(--primary); margin-bottom: 50px; }
+        
+        /* Dark mode text fix */
+        body.dark-mode .section-title { color: var(--accent); }
+
+        .category-title {
+            font-size: 1.5rem;
+            margin: 30px 0 15px;
+            border-left: 5px solid var(--accent);
+            padding-left: 15px;
+            color: var(--text);
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .blog-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px var(--shadow);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-card:hover { transform: translateY(-7px); }
+
+        .blog-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .blog-content {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .blog-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+        .blog-title { font-weight: bold; font-size: 1.2rem; color: var(--text); }
+        .blog-location { color: var(--accent); font-weight: bold; font-size: 0.9rem; display: flex; align-items: center; gap: 5px; }
+        .blog-desc { font-size: 0.9rem; color: #777; margin-bottom: 20px; flex-grow: 1; }
+        
+        .read-btn {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .read-btn:hover { background-color: var(--accent); }
+
+        /* --- 5. DESTINATIONS GRID --- */
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .destination-card {
+            position: relative;
+            height: 250px;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .destination-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .destination-card:hover img { transform: scale(1.1); }
+
+        .destination-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 20px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* --- 6. GALLERY --- */
+        .gallery-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .gallery-wrapper img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            cursor: pointer;
+            filter: grayscale(20%);
+        }
+        .gallery-wrapper img:hover { filter: grayscale(0%); transform: scale(1.02); }
+
+        /* --- 7. FOOTER --- */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            margin-top: 80px;
+        }
+        footer p { opacity: 0.8; margin-top: 10px; }
+
+        /* --- 8. FAVORITES FAB (Floating Action Button) --- */
+        .fab-favorites {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--accent);
+            color: white;
+            width: 65px; height: 65px;
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            cursor: pointer;
+            z-index: 2000;
+            font-size: 1.5rem;
+        }
+        .badge {
+            position: absolute; top: 0; right: 0;
+            background: #e74c3c; color: white;
+            font-size: 0.8rem; font-weight: bold;
+            width: 25px; height: 25px;
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            border: 2px solid white;
+        }
+
+        /* Responsive Mobile */
+        @media (max-width: 768px) {
+            #hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body class="">
+
+    <nav>
+        <div class="logo-area">
+            <span class="logo-icon"></span>
+            <span>WEYOTRIPPER</span>
+        </div>
+        <div class="nav-links">
+            <a href="#hero">Home</a>
+            <a href="#about">About</a>
+            <a href="#destinations">Destinations</a>
+            <a href="#blog">Stories</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact">Contact</a>
+            <button class="theme-btn" onclick="toggleTheme()">🌙 Dark</button>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <h1>Explore the World</h1>
+        <p>Adventure awaits at every corner of the globe.</p>
+        <button class="btn-main" onclick="document.getElementById('blog').scrollIntoView({behavior: 'smooth'})">Read Stories</button>
+    </section>
+
+    <section id="about" class="section-container">
+        <h2 class="section-title">Our Journey</h2>
+        <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+            <p style="font-size: 1.1rem; color: #666;">
+                Since 2020, we've been documenting our travels across 50+ countries. From hidden mountain villages to bustling city streets, we share authentic experiences and practical tips to help you plan your next adventure.
+            </p>
+            <br>
+            <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 20px;">
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; color: var(--accent); font-weight: bold;">50+</div>
+                    <div style="color: #666;">Countries</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; color: var(--accent); font-weight: bold;">200+</div>
+                    <div style="color: #666;">Stories</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; color: var(--accent); font-weight: bold;">10K+</div>
+                    <div style="color: #666;">Followers</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="destinations" class="section-container">
+        <h2 class="section-title">Popular Destinations</h2>
+        <div class="destinations-grid">
+            <div class="destination-card" onclick="addToFavorites('Bali, Indonesia')">
+                <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400" alt="Bali">
+                <div class="destination-overlay">🏝️ Bali, Indonesia</div>
+            </div>
+            <div class="destination-card" onclick="addToFavorites('Paris, France')">
+                <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400" alt="Paris">
+                <div class="destination-overlay">🗼 Paris, France</div>
+            </div>
+            <div class="destination-card" onclick="addToFavorites('Santorini, Greece')">
+                <img src="https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?w=400" alt="Santorini">
+                <div class="destination-overlay">🌅 Santorini, Greece</div>
+            </div>
+            <div class="destination-card" onclick="addToFavorites('Tokyo, Japan')">
+                <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=400" alt="Tokyo">
+                <div class="destination-overlay">🏯 Tokyo, Japan</div>
+            </div>
+            <div class="destination-card" onclick="addToFavorites('Marrakech, Morocco')">
+                <img src="https://images.unsplash.com/photo-1597212618440-806262de4f6b?w=400" alt="Marrakech">
+                <div class="destination-overlay">🕌 Marrakech, Morocco</div>
+            </div>
+            <div class="destination-card" onclick="addToFavorites('New York, USA')">
+                <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=400" alt="New York">
+                <div class="destination-overlay">🗽 New York, USA</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="blog" class="section-container">
+        <h2 class="section-title">Latest Stories</h2>
+
+        <h3 class="category-title">🌍 Asia Adventures</h3>
+        <div class="blog-grid">
+            <div class="blog-card">
+                <img class="blog-image" src="https://images.unsplash.com/photo-1528127269322-539801943592?w=400" alt="Thailand temples">
+                <div class="blog-content">
+                    <div class="blog-header">
+                        <span class="blog-title">Temple Hopping in Thailand</span>
+                        <span class="blog-location">📍 Bangkok</span>
+                    </div>
+                    <p class="blog-desc">Discover the golden temples and vibrant street markets of Bangkok in this complete 3-day guide.</p>
+                    <button class="read-btn" onclick="readStory('Temple Hopping in Thailand')">Read More</button>
+                </div>
+            </div>
+            
+            <div class="blog-card">
+                <img class="blog-image" src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=400" alt="Japan">
+                <div class="blog-content">
+                    <div class="blog-header">
+                        <span class="blog-title">Cherry Blossoms & Culture</span>
+                        <span class="blog-location">📍 Kyoto</span>
+                    </div>
+                    <p class="blog-desc">Experience traditional Japan during sakura season with ancient temples and peaceful gardens.</p>
+                    <button class="read-btn" onclick="readStory('Cherry Blossoms & Culture')">Read More</button>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <img class="blog-image" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400" alt="Himalayas">
+                <div class="blog-content">
+                    <div class="blog-header">
+                        <span class="blog-title">Trekking the Himalayas</span>
+                        <span class="blog-location">📍 Nepal</span>
+                    </div>
+                    <p class="blog-desc">A challenging but rewarding journey through mountain villages and breathtaking peaks.</p>
+                    <button class="read-btn" onclick="readStory('Trekking the Himalayas')">Read More</button>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="category-title">🏖️ Tropical Escapes</h3>
+        <div class="blog-grid">
+            <div class="blog-card">
+                <img class="blog-image" src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=400" alt="Maldives">
+                <div class="blog-content">
+                    <div class="blog-header">
+                        <span class="blog-title">Paradise in the Maldives</span>
+                        <span class="blog-location">📍 Maldives</span>
+                    </div>
+                    <p class="blog-desc">Crystal clear waters and overwater bungalows make for the ultimate relaxation destination.</p>
+                    <button class="read-btn" onclick="readStory('Paradise in the Maldives')">Read More</button>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <img class="blog-image" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400" alt="Caribbean">
+                <div class="blog-content">
+                    <div class="blog-header">
+                        <span class="blog-title">Island Hopping Guide</span>
+                        <span class="blog-location">📍 Caribbean</span>
+                    </div>
+                    <p class="blog-desc">Explore multiple islands in one trip with this complete Caribbean itinerary.</p>
+                    <button class="read-btn" onclick="readStory('Island Hopping Guide')">Read More</button>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="category-title">🏔️ Mountain Retreats</h3>
+        <div class="blog-grid">
+            <div class="blog-card">
+                <img class="blog-image" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400" alt="Swiss Alps">
+                <div class="blog-content">
+                    <div class="blog-header">
+                        <span class="blog-title">Swiss Alps Experience</span>
+                        <span class="blog-location">📍 Switzerland</span>
+                    </div>
+                    <p class="blog-desc">Charming villages, world-class skiing, and stunning mountain scenery await.</p>
+                    <button class="read-btn" onclick="readStory('Swiss Alps Experience')">Read More</button>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <img class="blog-image" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400" alt="Patagonia">
+                <div class="blog-content">
+                    <div class="blog-header">
+                        <span class="blog-title">Wild Patagonia</span>
+                        <span class="blog-location">📍 Argentina</span>
+                    </div>
+                    <p class="blog-desc">Journey to the end of the world through glaciers, mountains, and untamed wilderness.</p>
+                    <button class="read-btn" onclick="readStory('Wild Patagonia')">Read More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="section-container">
+        <h2 class="section-title">Travel Gallery</h2>
+        <div class="gallery-wrapper">
+            <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=400" alt="Beach sunset">
+            <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=400" alt="Travel backpack">
+            <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=400" alt="Mountain landscape">
+            <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=400" alt="City skyline">
+            <img src="https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?w=400" alt="Island view">
+            <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=400" alt="Desert landscape">
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2></h2>
+        <p>📧 WEYOTIPPER@GMAIL.COM</p>
+        <p>📱 +212xxxxxxxxx</p>
+        <p> CASABLANCA MOROCCO</p>
+
+        <br>
+        <p>ALL RIGHT RESERVED © 2025 WEYOTRIPPER </p>
+    </footer>
+
+    <div class="fab-favorites" onclick="showFavorites()">
+        ❤️
+        <div class="badge" id="fav-count">0</div>
+    </div>
+
+    <script>
+        // 1. Theme Toggler
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const btn = document.querySelector('.theme-btn');
+            if (document.body.classList.contains('dark-mode')) {
+                btn.innerText = "☀️ Light";
+            } else {
+                btn.innerText = "🌙 Dark";
+            }
+        }
+
+        // 2. Favorites Logic
+        let favoritesList = [];
+
+        function addToFavorites(destination) {
+            if (!favoritesList.includes(destination)) {
+                favoritesList.push(destination);
+                document.getElementById('fav-count').innerText = favoritesList.length;
+                console.log(`Added ${destination} to favorites!`);
+                alert(`${destination} added to favorites! ❤️`);
+            } else {
+                alert(`${destination} is already in your favorites!`);
+            }
+        }
+
+        function showFavorites() {
+            if (favoritesList.length === 0) {
+                alert('No favorites yet! Click on destinations to add them. ❤️');
+            } else {
+                alert('Your Favorite Destinations:\n\n' + favoritesList.join('\n'));
+            }
+        }
+
+        function readStory(title) {
+            console.log(`Reading: ${title}`);
+            alert(`Opening "${title}"...\n\nThis would navigate to the full blog post!`);
+        }
+    </script>
+</body>
+</html>
